@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  />
+  <title>脱发焦虑科普 H5</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 自定义鼠标 -->
+  <div class="custom-cursor" id="customCursor"></div>
+  
+  <!-- 外层居中与缩放 -->
+  <div class="viewport">
+    <div class="phone-stage" id="phoneStage">
+      <div class="phone-screen" id="phoneScreen">
+
+        <!-- 页码指示 -->
+        <div class="page-indicator">
+          <span id="currentPageText">01</span>
+          <span>/</span>
+          <span>12</span>
+        </div>
+
+        <!-- ================= 第1页 封面/启动页 ================= -->
+        <section class="page active page-cover" id="page1">
+          <div class="page-inner center home-hero-inner">
+            <img class="home-title-image" src="图片素材/标题.png" alt="标题" />
+            <button class="primary-btn next-btn" id="startBtn">开始了解</button>
+          </div>
+        </section>
+
+                <!-- ================= 第2页 导入说明页 ================= -->
+        <section class="page" id="page2">
+          <div class="page-inner page2-inner">
+            <div class="page2-top">
+              <div class="page2-intro-title">导入说明</div>
+              <p class="page2-intro-tip">上滑梳子来查看说明</p>
+            </div>
+
+            <div class="comb-card-list">
+              <div class="comb-card" data-card="read">
+                <button class="comb-handle" type="button" aria-expanded="false">
+                  <img class="comb-image" src="图片素材/梳子.png" alt="如何阅读" />
+                  <span class="comb-title">如何阅读</span>
+                </button>
+                <div class="comb-panel">
+                  <ul class="comb-list">
+                    <li>建议按页面顺序往下看，先建立基础认知，再看误区与建议。</li>
+                    <li>读到和自己情况接近的内容时，可以停下来对照，不必一次记住全部信息。</li>
+                    <li>把你最在意的问题记下来，看到最后再判断自己真正需要关注的部分。</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="comb-card" data-card="boundary">
+                <button class="comb-handle" type="button" aria-expanded="false">
+                  <img class="comb-image" src="图片素材/梳子.png" alt="边界说明" />
+                  <span class="comb-title">边界说明</span>
+                </button>
+                <div class="comb-panel">
+                  <ul class="comb-list">
+                    <li>这里提供的是脱发相关的基础科普与识别思路，不等于专业诊断结论。</li>
+                    <li>不同人的脱发原因、持续时间和严重程度可能不同，不能只凭单一表现判断。</li>
+                    <li>如果掉发持续加重、局部明显稀疏，或伴随其他异常表现，建议及时到正规医院就诊。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="page2-nav">
+              <button class="primary-btn next-btn">继续阅读</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 第3页 生长周期页 ================= -->
+        <section class="page" id="page3">
+          <div class="page-inner page3-layout">
+            <div class="page2-top">
+              <div class="page2-intro-title">脱发是什么</div>
+              <p class="page2-intro-tip">先了解头发生长周期，区分"正常掉发"与"异常变化"。</p>
+            </div>
+
+            <div class="cycle-content">
+              <div class="cycle-images">
+                <div class="cycle-image active" data-cycle="growth">
+                  <img src="图片素材/生长期.jpg" alt="生长期" />
+                </div>
+                <div class="cycle-image" data-cycle="regress">
+                  <img src="图片素材/退行期.jpg" alt="退行期" />
+                </div>
+                <div class="cycle-image" data-cycle="rest">
+                  <img src="图片素材/休止期.jpg" alt="休止期" />
+                </div>
+              </div>
+
+              <div class="cycle-descriptions">
+                <div class="cycle-desc active" data-cycle="growth">
+                  <h3>生长期</h3>
+                  <p>头发持续生长，可持续2-7年，是周期中最长的阶段。</p>
+                </div>
+                <div class="cycle-desc" data-cycle="regress">
+                  <h3>退行期</h3>
+                  <p>毛囊逐渐萎缩，头发停止生长，一般持续2-3周。</p>
+                </div>
+                <div class="cycle-desc" data-cycle="rest">
+                  <h3>休止期</h3>
+                  <p>退行期之后的2-3个月，头发暂时停止生长，准备自然脱落并进入下一轮循环。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="hint-box">
+              一个人大约有85％的毛发处于生长期，各个毛囊均独立进行周期性变化。掉发本身并不一定异常，关键要看持续时间、数量变化与整体密度改变。
+            </div>
+
+            <div class="nav-row">
+              <button class="ghost-btn prev-btn">上一页</button>
+              <button class="primary-btn next-btn">下一页</button>
+            </div>
+          </div>
+        </section>
+        <!-- ================= 第4页 常见类型页 ================= -->
+        <section class="page" id="page4">
+          <div class="page-inner page4-game-page">
+            <div class="page2-top">
+              <div class="page2-intro-title">脱发类型判断</div>
+              <p class="page2-intro-tip">点击左边卡片与右边对应图片，进行连线</p>
+            </div>
+
+            <div class="match-game" id="page4MatchGame">
+              <svg class="match-lines" id="page4MatchLines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+              <div class="match-column match-card-column">
+                <button class="match-card" type="button" data-type="aga">
+                  <span class="match-card-text">
+                    <strong>雄激素性脱发</strong>
+                    <em>发际线后移/头顶稀疏</em>
+                  </span>
+                </button>
+
+                <button class="match-card" type="button" data-type="te">
+                  <span class="match-card-text">
+                    <strong>休止期脱发</strong>
+                    <em>短期内整体掉发增多</em>
+                  </span>
+                </button>
+
+                <button class="match-card" type="button" data-type="aa">
+                  <span class="match-card-text">
+                    <strong>斑秃</strong>
+                    <em>局部片状脱发明显</em>
+                  </span>
+                </button>
+              </div>
+
+              <div class="match-column match-target-column" id="page4TargetColumn">
+                <button class="match-target" type="button" data-type="aa">
+                  <img src="图片素材/斑秃.png" alt="斑秃示意图" />
+                </button>
+
+                <button class="match-target" type="button" data-type="aga">
+                  <img src="图片素材/雄激素性脱发.png" alt="雄激素性脱发示意图" />
+                </button>
+
+                <button class="match-target" type="button" data-type="te">
+                  <img src="图片素材/休止期脱发.png" alt="休止期脱发示意图" />
+                </button>
+              </div>
+            </div>
+
+            <div class="match-detail-overlay" id="page4MatchDetail" hidden>
+              <div class="match-detail" role="dialog" aria-modal="true" aria-labelledby="page4MatchDetailTitle">
+                <button class="match-detail-x" id="page4MatchDetailClose" type="button" aria-label="关闭说明">×</button>
+                <h3 id="page4MatchDetailTitle">类型说明</h3>
+                <p id="page4MatchDetailText">连线正确后会在这里显示这一种脱发类型的详情解说。</p>
+              </div>
+            </div>
+
+            <div class="nav-row">
+              <button class="ghost-btn prev-btn">上一页</button>
+              <button class="primary-btn next-btn">下一页</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 第5页 压力与脱发页 ================= -->
+        <section class="page" id="page5">
+          <div class="page-inner page5-sort-page">
+            <div class="page2-top">
+              <div class="page2-intro-title">压力影响头发状态</div>
+              <p class="page2-intro-tip">点击卡片交换位置，把压力导致脱发的流程排回正确顺序。</p>
+            </div>
+
+            <div class="stress-sort-game">
+              <div class="stress-sort-list" id="stressSortList">
+                <button class="stress-sort-item" type="button" data-order="1">
+                  <span class="stress-sort-text">压力增加</span>
+                </button>
+                <button class="stress-sort-item" type="button" data-order="2">
+                  <span class="stress-sort-text">生理反应变化</span>
+                </button>
+                <button class="stress-sort-item" type="button" data-order="3">
+                  <span class="stress-sort-text">毛囊状态波动</span>
+                </button>
+                <button class="stress-sort-item" type="button" data-order="4">
+                  <span class="stress-sort-text">掉发体验增强</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="stress-sort-modal" id="stressSortModal" hidden>
+              <div class="stress-sort-modal-card">
+                <button class="stress-sort-close" id="stressSortClose" type="button" aria-label="关闭说明">×</button>
+                <h3>排列正确</h3>
+                <p>
+                  压力并不会只停留在情绪层面。它可能先影响睡眠、作息和身体反应，再进一步影响头皮环境与毛囊状态，
+                  最后让人更明显地感受到掉发增多、发量变化，引发持续担忧。
+                </p>
+              </div>
+            </div>
+
+            <div class="nav-row">
+              <button class="ghost-btn prev-btn">上一页</button>
+              <button class="primary-btn next-btn">下一页</button>
+            </div>
+          </div>
+        </section>
+
+                <!-- ================= 第6页 影响因素拖拽页 ================= -->
+        <section class="page" id="page6">
+          <div class="page-inner page6-drag-page">
+            <div class="page2-top">
+              <div class="page2-intro-title">脱发因素</div>
+              <p class="page2-intro-tip">把影响脱发的因素拖到正确类型区域</p>
+            </div>
+            <div class="page6-top-row">
+              <button class="factor-hint-btn" id="page6HintBtn" type="button">提示</button>
+              <div class="factor-hint-panel" id="page6HintPanel" hidden>
+                提示：作息、饮食、压力、护理方式更偏向可以慢慢调整；遗传倾向、个体差异、部分生理变化、毛发基础条件更偏向需要理性认识。
+              </div>
+            </div>
+
+            <div class="factor-drop-board">
+              <div class="factor-drop-zone" data-zone="control">
+                <div class="factor-zone-title">可控因素</div>
+                <p class="factor-zone-tip">更适合通过调整习惯和行为去改善</p>
+                <div class="factor-zone-list" id="controlZone"></div>
+              </div>
+
+              <div class="factor-drop-zone" data-zone="uncontrol">
+                <div class="factor-zone-title">不可控因素</div>
+                <p class="factor-zone-tip">更需要理性认识，而不是一味自责</p>
+                <div class="factor-zone-list" id="uncontrolZone"></div>
+              </div>
+            </div>
+
+            <div class="factor-card-bank" id="factorCardBank">
+              <button class="factor-drag-card" type="button" data-factor="sleep" data-target="control">作息不规律</button>
+              <button class="factor-drag-card" type="button" data-factor="diet" data-target="control">饮食失衡</button>
+              <button class="factor-drag-card" type="button" data-factor="stress" data-target="control">情绪压力</button>
+              <button class="factor-drag-card" type="button" data-factor="care" data-target="control">护理方式不当</button>
+
+              <button class="factor-drag-card" type="button" data-factor="gene" data-target="uncontrol">遗传倾向</button>
+              <button class="factor-drag-card" type="button" data-factor="individual" data-target="uncontrol">个体差异</button>
+              <button class="factor-drag-card" type="button" data-factor="physiology" data-target="uncontrol">部分生理变化</button>
+              <button class="factor-drag-card" type="button" data-factor="baseline" data-target="uncontrol">毛发基础条件</button>
+            </div>
+
+            <div class="factor-summary-modal" id="factorSummaryModal" hidden>
+              <div class="factor-summary-card" role="dialog" aria-modal="true" aria-labelledby="factorSummaryTitle">
+                <button class="factor-summary-close" id="factorSummaryClose" type="button" aria-label="关闭说明">×</button>
+                <h3 id="factorSummaryTitle">分类正确</h3>
+                <p id="factorSummaryText">
+                  可控因素更适合通过作息、饮食、压力管理和护理方式去慢慢调整；不可控因素则更需要理性认识，
+                  不必把所有问题都归因到自己身上。把注意力放在真正能行动的部分，往往比反复焦虑更有帮助。
+                </p>
+              </div>
+            </div>
+
+            <div class="nav-row">
+              <button class="ghost-btn prev-btn">上一页</button>
+              <button class="primary-btn next-btn">下一页</button>
+            </div>
+          </div>
+        </section>
+
+                <!-- ================= 第7页 误区翻卡页 ================= -->
+        <section class="page" id="page7">
+          <div class="page-inner myth-page">
+            <div class="page2-top">
+              <div class="page2-intro-title">误区快判断</div>
+              <p class="page2-intro-tip">对一些常见说法进行判断</p>
+            </div>
+
+            <div class="myth-progress" id="mythProgress" aria-label="答题进度">
+              <span class="myth-dot active"></span>
+              <span class="myth-dot"></span>
+              <span class="myth-dot"></span>
+            </div>
+
+            <div class="myth-shell">
+              <div class="myth-question-box" id="mythQuestionBox">
+                <div class="myth-chip">常见说法</div>
+                <div class="myth-question-mark" id="mythQuestionMark">?</div>
+                <p class="myth-statement" id="mythQuestionText">频繁洗头会导致脱发</p>
+
+                <div class="myth-answer-row" id="mythAnswerRow">
+                  <button class="myth-answer-btn" type="button" data-answer="true">真</button>
+                  <button class="myth-answer-btn" type="button" data-answer="false">假</button>
+                  <button class="myth-answer-btn myth-answer-btn-wide" type="button" data-answer="unknown">不确定</button>
+                </div>
+              </div>
+
+              <div class="myth-answer-box" id="mythAnswerBox">
+                <div class="myth-result-wrap" id="mythResultWrap" hidden>
+                  <div class="myth-result-badge" id="mythResultTag"></div>
+                  <div class="myth-result-title">答案解释</div>
+                  <p class="myth-result-text" id="mythResultText"></p>
+                  <button class="primary-btn myth-next-btn" id="mythNextBtn" type="button">继续下一题</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="nav-row">
+              <button class="ghost-btn prev-btn">上一页</button>
+              <button class="primary-btn next-btn">下一页</button>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ================= 第8页 广告陷阱识别页 ================= -->
+        <section class="page" id="page8">
+          <div class="page-inner ad-trap-page">
+            <div class="page2-top">
+              <div class="page2-intro-title">找出所有合规广告词</div>
+              <p class="page2-intro-tip">请从广告文案里找出 4 个更合规的表达。</p>
+            </div>
+            <div class="ad-trap-poster ad-glass-box" id="adTrapPoster">
+              <div class="ad-trap-mask">
+                <div class="ad-poster-headline">热推广告 防脱精华限时卖</div>
+
+                <div class="ad-copy-grid" id="adCopyGrid" aria-label="广告文案合规词识别区">
+                  <button class="ad-word" type="button" data-risk="fast">7天逆转脱发</button>
+                  <button class="ad-word" type="button" data-risk="cure">一瓶彻底解决</button>
+                  <button class="ad-word" type="button" data-risk="all">所有人都适用</button>
+                  <button class="ad-word" type="button" data-risk="grow">狂长新发</button>
+
+                  <button class="ad-word" type="button" data-normal="1">头皮护理</button>
+                  <button class="ad-word" type="button" data-normal="1">日常清洁</button>
+                  <button class="ad-word" type="button" data-normal="1">清爽头皮</button>
+                  <button class="ad-word" type="button" data-normal="1">温和养护</button>
+                </div>
+
+                <div class="ad-poster-sub">请找出更合规、更克制的广告表达</div>
+              </div>
+            </div>
+
+            <div class="ad-trap-status ad-glass-box" id="adTrapStatus">已找出 0 / 4 个合规广告词</div>
+
+            <div class="ad-trap-modal" id="adTrapModal" hidden>
+              <div class="ad-trap-modal-card" role="dialog" aria-modal="true" aria-labelledby="adTrapModalTitle">
+                <button class="ad-trap-modal-close" id="adTrapModalClose" type="button" aria-label="关闭弹窗">×</button>
+                <h3 id="adTrapModalTitle">警惕虚假广告词</h3>
+                <div class="ad-trap-modal-body" id="adTrapModalBody">
+                  <div class="ad-trap-explain-item">
+                    <strong>7天逆转脱发</strong>
+                    <p>这是典型的速效承诺。脱发成因复杂，短时间“逆转”通常缺乏可靠依据。</p>
+                  </div>
+                  <div class="ad-trap-explain-item">
+                    <strong>一瓶彻底解决</strong>
+                    <p>这是万能化承诺，把复杂问题说成单一步骤即可彻底解决，可信度很低。</p>
+                  </div>
+                  <div class="ad-trap-explain-item">
+                    <strong>所有人都适用</strong>
+                    <p>这是绝对化表述。不同人的脱发原因、头皮状态和适用方案并不一样。</p>
+                  </div>
+                  <div class="ad-trap-explain-item">
+                    <strong>狂长新发</strong>
+                    <p>这是明显夸张的生发话术，容易利用焦虑制造不切实际的期待。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="nav-row">
+              <button class="ghost-btn prev-btn">上一页</button>
+              <button class="primary-btn next-btn">下一页</button>
+            </div>
+          </div>
+        </section>
+
+
+
+        <!-- ================= 第9页 管理路径分层展开页 ================= -->
+        <section class="page" id="page9">
+          <div class="page-inner manage-page">
+            <div class="page2-top">
+              <div class="page2-intro-title">治疗与管理的基本路径</div>
+              <p class="page2-intro-tip">管理脱发不是押宝单一产品，而是按情况逐步判断。</p>
+            </div>
+
+            <div class="manage-steps-wrap manage-glass-box">
+              <div class="manage-steps" id="manageSteps">
+                <button class="manage-step-card active" type="button" data-step="observe">
+                  <span class="manage-step-num">01</span>
+                  <span class="manage-step-label">先观察变化</span>
+                </button>
+                <button class="manage-step-card" type="button" data-step="care">
+                  <span class="manage-step-num">02</span>
+                  <span class="manage-step-label">维持基础护理</span>
+                </button>
+                <button class="manage-step-card" type="button" data-step="avoid">
+                  <span class="manage-step-num">03</span>
+                  <span class="manage-step-label">不要盲目加产品</span>
+                </button>
+                <button class="manage-step-card" type="button" data-step="assess">
+                  <span class="manage-step-num">04</span>
+                  <span class="manage-step-label">持续加重时寻求评估</span>
+                </button>
+              </div>
+
+              <div class="manage-progress-track" aria-hidden="true">
+                <span class="manage-progress-fill" id="manageProgressFill"></span>
+              </div>
+            </div>
+
+            <div class="manage-detail-box manage-glass-box">
+              <div class="manage-detail-head">
+                <span class="manage-detail-num" id="manageDetailNum">01</span>
+                <h3 id="manageDetailTitle">先观察变化</h3>
+              </div>
+              <p id="manageDetailText">看的是持续时间、掉发量变化、整体密度变化，正常情况下，健康成年人每天掉发50到100根是正常的。</p>
+            </div>
+
+            <div class="manage-summary manage-glass-box">脱发管理通常不是只靠一种方法，而是按情况逐步判断，再决定是否升级处理。</div>
+
+            <div class="nav-row">
+              <button class="ghost-btn prev-btn">上一页</button>
+              <button class="primary-btn next-btn">下一页</button>
+            </div>
+          </div>
+        </section>        <!-- ================= 第10页 异常信号判断 ================= -->
+        <section class="page" id="page10">
+          <div class="page-inner signal-page">
+            <div class="page2-top">
+              <div class="page2-intro-title">情况判断</div>
+              <p class="page2-intro-tip">点选“符合我的情况”，再点击确定完成一次异常信号判断。</p>
+            </div>
+
+            <div class="signal-task-box">
+              <div class="signal-task-title">符合我的情况</div>
+              <div class="signal-check-list" id="signalCheckList">
+                <button class="signal-check-item signal-check-item-safe" type="button" data-signal="none">
+                  <span class="signal-check-mark">✓</span>
+                  <span class="signal-check-text">没有脱发情况</span>
+                </button>
+                <button class="signal-check-item" type="button" data-signal="rapid">
+                  <span class="signal-check-mark">✓</span>
+                  <span class="signal-check-text">短期内明显增多</span>
+                </button>
+                <button class="signal-check-item" type="button" data-signal="patchy">
+                  <span class="signal-check-mark">✓</span>
+                  <span class="signal-check-text">局部片状脱发</span>
+                </button>
+                <button class="signal-check-item" type="button" data-signal="long">
+                  <span class="signal-check-mark">✓</span>
+                  <span class="signal-check-text">持续时间较长</span>
+                </button>
+                <button class="signal-check-item" type="button" data-signal="scalp">
+                  <span class="signal-check-mark">✓</span>
+                  <span class="signal-check-text">伴随头皮异常</span>
+                </button>
+                <button class="signal-check-item" type="button" data-signal="body">
+                  <span class="signal-check-mark">✓</span>
+                  <span class="signal-check-text">伴随明显身体不适</span>
+                </button>
+              </div>
+
+              <button class="signal-confirm-btn" id="signalConfirmBtn" type="button">确定</button>
+            </div>
+
+            <div class="signal-result-modal" id="signalResultModal" hidden>
+              <div class="signal-result-dialog" role="dialog" aria-modal="true" aria-labelledby="signalResultMain">
+                <button class="signal-result-close" id="signalResultClose" type="button" aria-label="关闭结果弹窗">×</button>
+                <div class="signal-result-card" id="signalResultCard">
+                  <div class="signal-result-kicker" id="signalResultCount">当前异常项 0 项</div>
+                  <div class="signal-result-main" id="signalResultMain">先观察并记录</div>
+                  <p class="signal-result-text" id="signalResultText">
+                    当前异常信号较少，先继续观察掉发变化、持续时间和头皮状态，再判断是否需要进一步处理。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="nav-row">
+              <button class="ghost-btn prev-btn">上一页</button>
+              <button class="primary-btn next-btn">下一页</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 第11页 行动建议清单 ================= -->
+        <section class="page" id="page11">
+          <div class="page-inner page11-inner">
+            <div class="page2-top">
+              <div class="page2-intro-title">行动建议清单</div>
+              <p class="page2-intro-tip">把认知转化成可以执行的实际行动</p>
+            </div>
+            <div class="completion-container">
+              <div class="completion-status">
+                <span class="completion-label">行动完成度</span>
+                <span class="completion-percentage" id="completionPercentage">0%</span>
+              </div>
+              <div class="encouragement" id="encouragement" hidden>把焦虑转化成行动吧</div>
+            </div>
+
+            <div class="page11-task-wrap">
+              <div class="check-group">
+                <h3>今天就能做</h3>
+                <label class="check-item"><input type="checkbox" class="task-checkbox" /><span>今天早点睡</span><span class="checkmark">✓</span></label>
+                <label class="check-item"><input type="checkbox" class="task-checkbox" /><span>正常洗头，不盲目停洗</span><span class="checkmark">✓</span></label>
+              </div>
+
+              <div class="check-group">
+                <h3>一周内观察</h3>
+                <label class="check-item"><input type="checkbox" class="task-checkbox" /><span>自查身心状况</span><span class="checkmark">✓</span></label>
+                <label class="check-item"><input type="checkbox" class="task-checkbox" /><span>拍摄头部照片对比</span><span class="checkmark">✓</span></label>
+              </div>
+
+              <div class="check-group">
+                <h3>需要就医时准备</h3>
+                <label class="check-item"><input type="checkbox" class="task-checkbox" /><span>整理近期变化</span><span class="checkmark">✓</span></label>
+                <label class="check-item"><input type="checkbox" class="task-checkbox" /><span>记录持续时间与伴随症状</span><span class="checkmark">✓</span></label>
+              </div>
+            </div>
+
+            <div class="nav-row">
+              <button class="ghost-btn prev-btn">上一页</button>
+              <button class="primary-btn next-btn">下一页</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 第12页 总结/资源页 ================= -->
+        <section class="page" id="page12">
+          <div class="bg-decor decor-3"></div>
+
+          <div class="page-inner">
+            <div class="page2-top">
+              <div class="page2-intro-title">总结</div>
+              <p class="page2-intro-tip">根据你的选择，生成个性化的脱发焦虑应对小结。</p>
+            </div>
+
+            <!-- 轻量级总结标签 -->
+            <div class="summary-tags">
+              <div class="summary-tag">
+                <span class="tag-label">误区识别完成度</span>
+                <span class="tag-value">高</span>
+              </div>
+              <div class="summary-tag">
+                <span class="tag-label">信息辨别意识</span>
+                <span class="tag-value">已建立</span>
+              </div>
+              <div class="summary-tag">
+                <span class="tag-label">当前建议</span>
+                <span class="tag-value">先观察 / 关注变化 / 及时就医</span>
+              </div>
+            </div>
+
+            <!-- 结果卡 -->
+            <div class="result-card">
+              <h3>你的脱发焦虑应对小结</h3>
+              <div class="result-item">
+                <span class="result-label">你已识别几个误区</span>
+                <span class="result-value" id="mythCount">多个</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">你能否判断广告风险</span>
+                <span class="result-value">能</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">你是否完成行动计划</span>
+                <span class="result-value">是</span>
+              </div>
+            </div>
+
+            <!-- 动态反馈框 -->
+            <div class="feedback-box">
+              <p class="feedback-text" id="feedbackText">与其被脱发焦虑困住，不如多了解一点科学知识。少信偏方，少踩误区，看懂了脱发的真相，心里就不会慌，也能少走很多弯路。</p>
+            </div>
+
+            <div class="nav-row center-btns">
+              <button class="ghost-btn prev-btn">上一页</button>
+              <button class="primary-btn" id="restartBtn">重新浏览</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
